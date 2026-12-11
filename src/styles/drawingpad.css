@@ -1,0 +1,138 @@
+
+.pad-filters {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.pad-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  cursor: crosshair;
+  touch-action: pan-y; 
+}
+
+.pad-canvas.is-erasing {
+  cursor: cell;
+}
+
+
+.pad-bar {
+  --pad-ink: #000000;
+  --pad-blue: #1f2bd6; 
+
+  position: absolute;
+  z-index: 3;
+  left: clamp(12px, 2.5vw, 40px);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 8px;
+}
+
+.pad-bar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #ffffff;
+  border: 2px solid var(--pad-ink);
+  border-radius: 16px;
+  animation: pad-boil 0.6s steps(1) infinite;
+}
+
+@keyframes pad-boil {
+  0% {
+    filter: url(#pad-boil-1);
+    transform: translate(0, 0) rotate(0deg);
+  }
+  33% {
+    filter: url(#pad-boil-2);
+    transform: translate(0.6px, -0.4px) rotate(-0.4deg);
+  }
+  66% {
+    filter: url(#pad-boil-3);
+    transform: translate(-0.5px, 0.5px) rotate(0.3deg);
+  }
+  100% {
+    filter: url(#pad-boil-1);
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+.pad-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.pad-divider {
+  width: 22px;
+  border-top: 1.5px solid var(--pad-ink);
+  opacity: 0.3;
+}
+
+.pad-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--pad-ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.pad-btn[aria-pressed='true'] {
+  box-shadow: 0 0 0 2px var(--pad-blue);
+}
+
+.pad-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.pad-btn:focus-visible {
+  outline: 2px solid var(--pad-blue);
+  outline-offset: 2px;
+}
+
+.pad-dot {
+  display: block;
+  border-radius: 50%;
+  background: var(--pad-ink);
+}
+
+.pad-swatch {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+@media (hover: none) {
+  .pad-bar {
+    display: none;
+  }
+  .pad-canvas {
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pad-bar::before {
+    animation: none;
+    filter: url(#pad-boil-1);
+  }
+}
