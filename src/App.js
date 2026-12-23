@@ -4,6 +4,7 @@ import Home from './components/home.jsx'
 import About from './components/about.jsx'
 import Projects from './components/projects.jsx'
 import Experience from './components/experience.jsx'
+import Art from './components/art.jsx'
 
 
 function App() {
@@ -14,7 +15,7 @@ function App() {
       <About />
       <Projects />
       <Experience />
-      <section id="art" style={{ minHeight: '100vh' }} />
+      <Art />
     </>
   )
 }

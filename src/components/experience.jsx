@@ -5,11 +5,13 @@ import Title from './title'
 import Doodle from './doodle'
 import doodle4 from '../assets/doodle3.svg'
 import doodle6 from '../assets/doodle6.svg'
+import walkCat from '../assets/cat_walk.png'
+import '../styles/cats.css'
 
 
 const jobs = [
-  { role: 'software engineer', org: 'Nell Hodsgon Woodruff School of Nursing', dates: '2026 – present', description: 'worked alongside a team of researchers and data engineers for the CanBeWell app', details: ['led development for CanBeWells clinician-facing dashboard, implementing multiple features to improve communication between clinicians and patients', 'tools: react, typescript, vite'] },
-  { role: 'web developer', org: 'Nell Hodsgon Woodruff School of Nursing', dates: '2024 – 2025', 
+  { role: 'software engineer', org: 'Nell Hodgson Woodruff School of Nursing', dates: '2026 – present', description: 'worked alongside a team of researchers and data engineers for the CanBeWell app', details: ['led development for CanBeWell\'s clinician-facing dashboard, implementing multiple features to improve communication between clinicians and patients', 'tools: react, typescript, vite'] },
+  { role: 'web developer', org: 'Rollins School of Public Health', dates: '2024 – 2025', 
     description: 'created internal web applications and automated administrative workflows using javascript', details: ['tools: python, javascript, sharepoint'] },
 ]
 
@@ -40,6 +42,7 @@ export default function Experience() {
             {jobs.map((j, i) => <Job key={i} job={j} index={i} />)}
             </div>
         </div>
+        <img className="stroll" src={walkCat} alt="" />
     </section>
   )
 }

@@ -114,6 +114,11 @@ function drawStroke(ctx, s) {
   ctx.restore();
 }
 
+const wobble = (points) => {
+  const t = (Math.floor(performance.now() / 200) % 3) * 2.1;
+  return points.map(({ x, y }) => ({ x: x + Math.sin(y / 9 + t) * 1.2, y: y + Math.sin(x / 9 + t) * 1.2 }));
+};
+
 function snapShape(pts) {
   if (pts.length < 6) return null;
 
@@ -214,7 +219,7 @@ export default function DrawingPad() {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.restore();
-    strokesRef.current.forEach((s) => drawStroke(ctx, s));
+    strokesRef.current.forEach((s) => drawStroke(ctx, { ...s, points: wobble(s.points) }));
     if (currentRef.current) drawStroke(ctx, currentRef.current);
   }, []);
 
@@ -241,6 +246,12 @@ export default function DrawingPad() {
       frameRef.current = 0;
     };
   }, [redraw]);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const id = setInterval(() => strokesRef.current.length && scheduleRedraw(), 200);
+    return () => clearInterval(id);
+  }, [scheduleRedraw]);
 
   const commit = useCallback(
     (next) => {

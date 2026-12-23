@@ -1,0 +1,36 @@
+#art { min-height: 100vh; padding: 4rem 0; }
+
+.scrapbook {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.piece {
+  position: relative;
+  width: min-content;
+  padding: 10px 10px 0;
+  background: #fff;
+  border: 2px solid #222;
+  box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.12);
+  touch-action: pan-y;
+  user-select: none;
+}
+.piece:nth-child(3n + 1) { rotate: -2deg; }
+.piece:nth-child(3n + 2) { rotate: 1.5deg; }
+.piece:nth-child(3n) { rotate: -1deg; }
+.piece:active { z-index: 1; scale: 1.05; }
+
+.photo { position: relative; }
+.piece img {
+  display: block;
+  max-width: min(400px, 80vw);
+  max-height: 300px;
+}
+.piece figcaption {
+  min-height: 3.4rem;
+  padding: 0.6rem 0.2rem;
+  font-size: 0.9rem;
+}

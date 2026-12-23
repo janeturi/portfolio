@@ -27,23 +27,8 @@
   display: block;
 }
 
-.eye {
-  position: absolute;
-  border-radius: 50%;
+.cat .eye {
   background: radial-gradient(circle at 35% 30%, #fff 0 45%, #dcdcdc 100%);
   border: 3px solid #000;
-}
-
-.eye-left  { width: 18%;   aspect-ratio: 1; left: 23%; top: 25%; transform: rotate(-8deg); }
-.eye-right { width: 16.9%; aspect-ratio: 1; left: 50%; top: 15.3%; transform: rotate(6deg); }
-
-.pupil {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 60%;
-  height: 60%;
-  margin: -23% 0 0 -23%;
   border-radius: 50%;
-  background: #000;
 }

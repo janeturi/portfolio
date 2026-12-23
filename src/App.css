@@ -37,15 +37,16 @@ section { position: relative; }
 
 .doodle {
   position: absolute;
-  pointer-events: none;
+  touch-action: none;
   opacity: 0;
   transform: rotate(var(--rot, 0deg));
 }
 .doodle.in {
   opacity: 1;
-  animation: scribble 8s infinite backwards;
-  animation-delay: var(--d, 0s);
+  animation: scribble 8s var(--d, 0s) infinite backwards, boil 0.6s calc(var(--d, 0s) + 1s) steps(1) infinite;
 }
+.doodle:active { scale: 1.1; }
+.doodle.peeled { z-index: 5; animation: boil 0.6s steps(1) infinite; }
 @keyframes scribble {
   0%   { clip-path: inset(0 100% 0 0); opacity: 1; animation-timing-function: steps(10); }
   12%  { clip-path: inset(0 0 0 0); opacity: 1; animation-timing-function: ease-in-out; }
@@ -54,8 +55,15 @@ section { position: relative; }
   100% { clip-path: inset(0 100% 0 0); opacity: 0; }
 }
 
+h1, h2 { animation: boil 0.6s steps(1) infinite; }
+@keyframes boil {
+  0%, 100% { filter: url(#pad-boil-1); }
+  33% { filter: url(#pad-boil-2); }
+  66% { filter: url(#pad-boil-3); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .doodle.in { animation: none; }
+  .doodle.in, .doodle.peeled, h1, h2 { animation: none; }
 }
 
 .title {

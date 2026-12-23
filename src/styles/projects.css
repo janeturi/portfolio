@@ -35,7 +35,7 @@
   font-size: 1.8rem;
   line-height: 1;
   cursor: pointer;
-  transition: transform 0.25s;
+  transition: transform 0.45s cubic-bezier(0.34, 1.8, 0.64, 1);
 }
 .plus.open { transform: rotate(45deg); }
 
@@ -73,3 +73,18 @@
 
 .plus:active { transform: scale(0.8); }
 .plus.open:active { transform: rotate(45deg) scale(0.8); }
+
+.unfold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s ease-out;
+}
+.unfold.open { grid-template-rows: 1fr; }
+.unfold > div { overflow: hidden; }
+.unfold.open .project-more > * { animation: write 0.6s 0.2s steps(14) backwards; }
+.unfold.open .project-more > a { display: inline-block; animation-delay: 0.7s; }
+@keyframes write { from { clip-path: inset(0 100% 0 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .plus, .unfold { transition: none; }
+  .unfold.open .project-more > * { animation: none; }
+}
